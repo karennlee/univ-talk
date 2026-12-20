@@ -16,20 +16,35 @@ export default function LoginPage() {
     setLoading(true);
     setMessage("");
 
-    const supabase = createClient();
+    try {
+      const supabase = createClient();
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-    if (error) {
-      setMessage("로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.");
-    } else {
+      if (error) {
+        setMessage(`로그인 실패: ${error.message}`);
+        return;
+      }
+
+      if (!data.session) {
+        setMessage("로그인 세션이 생성되지 않았어요. 다시 시도해 주세요.");
+        return;
+      }
+
+      setMessage("로그인 성공! 메인 페이지로 이동합니다.");
       window.location.href = "/";
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? `오류: ${error.message}`
+          : "알 수 없는 오류가 발생했어요."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }
 
   return (

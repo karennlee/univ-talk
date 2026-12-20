@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 export default function WritePage() {
   const router = useRouter();
 
-  const [category, setCategory] = useState("자유게시판");
+  const [category, setCategory] = useState("대학 인식");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [universityA, setUniversityA] = useState("");
@@ -73,14 +73,13 @@ export default function WritePage() {
         <form onSubmit={handleSubmit}>
           <p>카테고리</p>
           <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option value="자유게시판">자유게시판</option>
-            <option value="대학 인식">대학 인식</option>
-            <option value="대학 비교">대학 비교</option>
-            <option value="대학별 게시판">대학별 게시판</option>
-          </select>
+  value={category}
+  onChange={(e) => setCategory(e.target.value)}
+>
+  <option value="대학 인식">대학 인식</option>
+  <option value="대학 비교">대학 비교</option>
+  <option value="대학별 게시판">대학별 게시판</option>
+</select>
 
           <p>제목</p>
           <input
